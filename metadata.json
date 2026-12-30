@@ -1,0 +1,6 @@
+{
+  "name": "Science City Kolkata",
+  "description": "Explore Science City Kolkata — an architectural guide to its Space Theatre, Dynamotion Hall, Evolution of Life, Maritime Centre, Science Park, and visitor information.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

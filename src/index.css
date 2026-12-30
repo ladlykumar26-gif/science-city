@@ -1,0 +1,238 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cinzel", Georgia, serif;
+  --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-obsidian: #05070f;
+  --color-navy: #0a1022;
+  --color-navy-elevated: #0f1630;
+  --color-royal: #211545;
+  --color-royal-soft: #2e1d5e;
+  --color-gold: #d4af37;
+  --color-gold-bright: #ebd07a;
+  --color-gold-muted: #9f8128;
+  --color-ivory: #f5f3ee;
+  --color-silver: #a7b0c4;
+}
+
+:root {
+  --cms-primary: #d4af37;
+  --cms-secondary: #2e1d5e;
+  --cms-bg: #05070f;
+  --cms-header: #05070f;
+  --cms-footer: #04060d;
+  --cms-btn: #d4af37;
+  --cms-btn-text: #060811;
+  --cms-text: #f5f3ee;
+  --cms-heading: #f8f6f0;
+  --cms-nav: #c8cfe0;
+  --cms-card: #0d1328;
+  --cms-font-heading: "Cinzel", Georgia, serif;
+  --cms-font-body: "Manrope", system-ui, sans-serif;
+  --cms-font-size: 16px;
+  --cms-heading-weight: 500;
+  --cms-body-weight: 400;
+  --cms-line-height: 1.65;
+  --cms-text-align: left;
+  --cms-heading-transform: none;
+  --cms-heading-tracking: 0.04em;
+}
+
+@layer base {
+  html {
+    background-color: var(--cms-bg);
+    color: var(--cms-text);
+    font-family: var(--cms-font-body);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: var(--cms-bg);
+    color: var(--cms-text);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--cms-primary);
+    outline-offset: 2px;
+  }
+}
+
+/* Scoped CMS typography and palette hooks for the public site */
+.cms-public-root {
+  background-color: var(--cms-bg);
+  color: var(--cms-text);
+  font-family: var(--cms-font-body);
+  font-size: var(--cms-font-size);
+  font-weight: var(--cms-body-weight);
+  line-height: var(--cms-line-height);
+}
+
+.cms-public-root h1,
+.cms-public-root h2,
+.cms-public-root h3,
+.cms-public-root h4 {
+  font-family: var(--cms-font-heading);
+  font-weight: var(--cms-heading-weight);
+  color: var(--cms-heading);
+  text-transform: var(--cms-heading-transform);
+  letter-spacing: var(--cms-heading-tracking);
+  text-wrap: balance;
+}
+
+.cms-public-root .cms-body-copy {
+  text-align: var(--cms-text-align);
+  line-height: var(--cms-line-height);
+}
+
+.cms-btn-primary {
+  background-color: var(--cms-btn);
+  color: var(--cms-btn-text);
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cms-btn-primary:hover {
+  filter: brightness(1.08);
+}
+
+.cms-btn-primary[data-btn-style="gold-gradient"] {
+  background-image: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--cms-btn) 82%, #000 18%) 0%,
+    color-mix(in srgb, var(--cms-btn) 75%, #fff 25%) 50%,
+    color-mix(in srgb, var(--cms-btn) 82%, #000 18%) 100%
+  );
+}
+
+.cms-btn-primary[data-btn-style="outline"] {
+  background-color: transparent;
+  background-image: none;
+  color: var(--cms-primary);
+  border: 1px solid var(--cms-primary);
+}
+
+.cms-btn-primary[data-btn-style="outline"]:hover {
+  background-color: color-mix(in srgb, var(--cms-primary) 14%, transparent);
+}
+
+/* Luxury gold hairline shimmer on primary surfaces */
+.gold-rule {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    color-mix(in srgb, var(--cms-primary) 65%, transparent) 50%,
+    transparent 100%
+  );
+}
+
+.gold-rule-left {
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--cms-primary) 75%, transparent) 0%,
+    color-mix(in srgb, var(--cms-primary) 18%, transparent) 65%,
+    transparent 100%
+  );
+}
+
+/* Subtle luxury panel (never applied over WebGL canvas) */
+.luxury-panel {
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--cms-card) 92%, transparent) 0%,
+    color-mix(in srgb, var(--cms-secondary) 28%, var(--cms-card)) 100%
+  );
+  border: 1px solid color-mix(in srgb, var(--cms-primary) 20%, transparent);
+}
+
+.luxury-panel-hover {
+  transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 280ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.luxury-panel-hover:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--cms-primary) 48%, transparent);
+  box-shadow: 0 24px 48px -18px rgba(4, 6, 15, 0.85);
+}
+
+/* Architectural page entrance */
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-page-in {
+  animation: pageFadeIn 420ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes modalReveal {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-modal-in {
+  animation: modalReveal 240ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes progressSweep {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.animate-progress-sweep {
+  transform-origin: left center;
+  animation: progressSweep 1050ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes slowOrbitSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-slow-spin {
+  animation: slowOrbitSpin 38s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-page-in,
+  .animate-modal-in,
+  .animate-progress-sweep,
+  .animate-slow-spin {
+    animation: none !important;
+  }
+
+  .luxury-panel-hover,
+  .luxury-panel-hover:hover {
+    transition: none !important;
+    transform: none !important;
+  }
+}
